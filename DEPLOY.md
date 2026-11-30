@@ -1,4 +1,4 @@
-# OURO BEATS — Passo a Passo de Deploy (`beat.omelhorvendedoronline.com`)
+# OURO BEATS — Passo a Passo de Deploy (`beat.omelhorvendedoronline.com.br`)
 
 Guia completo para colocar o catálogo **OURO BEATS** (21 beats de Lunn, WAV + MP3, checkout PIX R$ 50,00) no ar na sua VPS com **Coolify**.
 
@@ -33,7 +33,7 @@ A pasta `D:\AI KITNET\ouro-beats\media\` tem **1,10 GB** (42 arquivos: 21 MP3 + 
 2. Clique em **+ New Resource** ➔ **Application** ➔ selecione seu repositório GitHub (`ouro-beats`).
 3. Em **Build Pack**, deixe **`Dockerfile`** (detectado automaticamente na raiz).
 4. Em **Configuration / General**:
-   - **Domains:** `https://beat.omelhorvendedoronline.com`
+   - **Domains:** `https://beat.omelhorvendedoronline.com.br`
    - **Ports Exposes:** `3010`
 5. Em **Storages (Persistent Volumes)** — essencial se for enviar `media/` via SFTP ou preservar edições em `beats.json`:
    - `/app/media` ➔ pasta de áudios MP3/WAV no host
@@ -46,7 +46,7 @@ O Coolify vai construir a imagem `node:20-alpine`, configurar o Proxy/SSL HTTPS 
 
 ## Passo 4: Conferência Final Pós-Deploy
 
-1. Abra **`https://beat.omelhorvendedoronline.com/health`** ➔ deve retornar `{"ok":true,"service":"ouro-beats","port":3010}`.
+1. Abra **`https://beat.omelhorvendedoronline.com.br/health`** ➔ deve retornar `{"ok":true,"service":"ouro-beats","port":3010}`.
 2. Teste tocar um beat no celular e no computador, abrir **🛒 Comprar Beat (R$ 50,00)** e conferir:
    - Chave PIX (CPF): `09658990983` (**Luan Batista**)
    - Botão **Já fiz o PIX** abrindo seu WhatsApp **`(41) 8706-2166`**.

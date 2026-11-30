@@ -202,5 +202,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`🔥 [OURO BEATS] Servidor rodando em http://localhost:${PORT}`);
-  console.log(`🎧 Domínio alvo: beat.omelhorvendedoronline.com`);
+  console.log(`🎧 Domínio alvo: beat.omelhorvendedoronline.com.br`);
 });
