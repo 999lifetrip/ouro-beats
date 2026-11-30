@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OURO BEATS — Lunn | Beats Trap WAV & MP3</title>
+  <meta name="description" content="OURO BEATS por Lunn. Ouça e compre beats exclusivos em WAV 24-bit e MP3 320kbps por R$ 50,00 no PIX." />
+  <meta name="theme-color" content="#0d0d0f" />
+  <link rel="icon" type="image/png" href="/assets/logo-ouro.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=4" />
+</head>
+<body>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="toast" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Chave PIX copiada!</span>
+  </div>
+
+  <!-- Estrutura Principal (App Celular + Estúdio Responsivo no Computador) -->
+  <div class="app-shell">
+
+    <!-- Menu Lateral Computador (>= 960px) -->
+    <aside class="desktop-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge-icon brand-badge-logo">
+          <img src="/assets/logo-ouro.png?v=1" alt="Ouro Beats" class="brand-logo-img" />
+        </div>
+        <div>
+          <div class="brand-name">OURO BEATS</div>
+          <div class="brand-sub">por <strong>Lunn</strong></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="side-nav-btn active" data-nav="discover" onclick="switchView('discover')">
+          <span class="side-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 9h6M9 13h4"/></svg>
+          </span>
+          <span>Catálogo</span>
+        </button>
+        <button class="side-nav-btn" data-nav="collection" onclick="switchView('collection')">
+          <span class="side-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          </span>
+          <span>Coleção & Busca</span>
+        </button>
+        <button class="side-nav-btn" onclick="openDownloadModal(currentBeatId)">
+          <span class="side-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          <span>Comprar Beat • R$ 50</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-artist-card">
+        <div class="artist-pill-top">PRODUTOR OFICIAL</div>
+        <div class="artist-name-lg">Lunn</div>
+        <p class="artist-bio">Catálogo oficial Ouro Beats. Pacote completo com WAV 24-bit + MP3 320kbps + Licença Premium no PIX.</p>
+        <div class="artist-price-chip">LICENÇA PREMIUM • R$ 50,00</div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-stage">
+
+      <!-- TELA 1: CATÁLOGO (Bloco Amarelo Curvado) -->
+      <section id="viewDiscover" class="view-section active">
+        <div class="discover-yellow-hero">
+          <div class="discover-topbar">
+            <div>
+              <span class="hero-micro-brand">OURO BEATS • LUNN</span>
+              <h1 class="discover-heading">Catálogo</h1>
+            </div>
+            <button class="circle-dark-btn" onclick="openInfoModal()" aria-label="Opções e Informações" title="Sobre Ouro Beats">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+            </button>
+          </div>
+
+          <div class="discover-showcase-row">
+            <div class="vertical-playlist-label" onclick="switchView('collection')">
+              <span class="playlist-mini-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+              </span>
+              <span>Playlist</span>
+            </div>
+
+            <div id="discoverCarousel" class="discover-carousel">
+              <!-- Cards injetados via app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Faixas -->
+        <div class="tracklist-container">
+          <div class="section-row-head">
+            <div>
+              <h2 class="section-title-sm">Catálogo Lunn</h2>
+              <span class="section-sub-xs">2 versões inclusas: WAV + MP3 • R$ 50,00</span>
+            </div>
+            <button class="text-link-btn" onclick="switchView('collection')">Ver coleção ➔</button>
+          </div>
+
+          <div id="discoverTrackList" class="track-list">
+            <!-- Lista de beats injetada via app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3: RECOMENDADOS / COLEÇÃO & BUSCA -->
+      <section id="viewCollection" class="view-section">
+        <div class="collection-header">
+          <span class="collection-eyebrow">OURO BEATS • LUNN</span>
+          <h1 class="collection-heading">Recomendados<br/>Pra Você Hoje</h1>
+
+          <div class="search-pill-wrap">
+            <svg class="search-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="beatSearchInput" class="search-pill-input" placeholder="Buscar beat, tom, BPM, Lunn..." />
+          </div>
+
+          <!-- Card Destaque -->
+          <div id="spotlightCard" class="spotlight-card" onclick="selectBeatAndPlay('b-min-160', true)">
+            <img src="/assets/covers/b-min-160-art1.jpg" alt="Ouro Beats Destaque" class="spotlight-img" />
+            <div class="spotlight-overlay">
+              <div class="spotlight-listeners">
+                <span>🎧</span>
+                <span id="spotlightPlays">12 942</span>
+              </div>
+              <div class="spotlight-meta">
+                <div class="spotlight-title">Ouro Beats — Lunn</div>
+                <div class="spotlight-sub">WAV 24-bit & MP3 • Valor: R$ 50,00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-collection-wrap">
+          <div class="section-row-head">
+            <h2 class="section-title-sm">Nova Coleção</h2>
+            <button class="text-link-btn" onclick="resetSearch()">Ver todos</button>
+          </div>
+
+          <!-- Grid com 1 capa exclusiva para cada beat -->
+          <div id="collectionGrid" class="collection-grid">
+            <!-- Injetado via app.js -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TELA 2: PLAYER (Tela Cheia no Celular / Fixo à Direita no Computador) -->
+    <aside id="playerPanel" class="player-panel">
+      <div class="player-backdrop-wrap">
+        <img id="playerFullArt" src="/assets/covers/b-min-160-art1.jpg" alt="Capa do Beat" class="player-full-art" />
+        <div class="player-scrim-top"></div>
+        <div class="player-scrim-bottom"></div>
+      </div>
+
+      <!-- Barra Superior do Player -->
+      <div class="player-topbar">
+        <button class="player-back-btn" onclick="closeMobilePlayer()" aria-label="Voltar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="art-switch-pill" style="cursor: default;">
+          <span class="art-dot"></span>
+          <span>OURO BEATS • LUNN</span>
+        </div>
+
+        <button class="player-dl-top-btn" onclick="openDownloadModal(currentBeatId)" title="Comprar Beat (WAV + MP3)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+
+      <!-- Card Glassmorphism com Ondas Sonoras -->
+      <div class="player-bottom-stack">
+        <div class="glass-info-card">
+          <div class="player-title-row">
+            <div>
+              <h2 id="playerTitle" class="player-track-title">b min 160</h2>
+              <p id="playerArtist" class="player-artist-sub">Lunn • Ouro Beats</p>
+            </div>
+            <span id="playerPriceTag" class="player-price-badge">R$ 50,00</span>
+          </div>
+
+          <!-- Barra de Ondas Interativa -->
+          <div id="waveformContainer" class="waveform-container" title="Toque para avançar ou voltar no beat">
+            <!-- 56 barras injetadas via JS -->
+          </div>
+
+          <div class="player-meta-footer">
+            <span id="playerTimeCurrent" class="time-mono">0:00</span>
+            <span id="playerMetaLine" class="meta-center-txt">Lunn · 160 BPM · B min</span>
+            <span id="playerTimeTotal" class="time-mono">2:54</span>
+          </div>
+        </div>
+
+        <!-- Controles do Player -->
+        <div class="glass-controls-card">
+          <button class="transport-circle-btn" onclick="prevBeat()" aria-label="Beat anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+
+          <button id="playerMainPlayBtn" class="transport-yellow-btn" onclick="togglePlayPause()" aria-label="Tocar / Pausar">
+            <svg id="playIconSvg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+
+          <button class="transport-circle-btn" onclick="nextBeat()" aria-label="Próximo beat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12l8.5-6L6 6z"/></svg>
+          </button>
+        </div>
+
+        <!-- Prévia WAV/MP3 & Botão Comprar -->
+        <div class="player-format-strip">
+          <div class="stream-format-switch">
+            <button id="btnStreamMp3" class="fmt-pill active" onclick="setStreamFormat('mp3')">Ouvir MP3</button>
+            <button id="btnStreamWav" class="fmt-pill" onclick="setStreamFormat('wav')">Ouvir WAV</button>
+          </div>
+          <button class="btn-get-beat-pill" onclick="openDownloadModal(currentBeatId)">
+            <span>🛒 Comprar Beat (R$ 50,00)</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Mini Player Celular -->
+  <div id="mobileMiniPlayer" class="mobile-mini-player hidden" onclick="openMobilePlayer()">
+    <img id="miniArt" src="/assets/covers/b-min-160-art1.jpg" alt="Capa" class="mini-art" />
+    <div class="mini-info">
+      <div id="miniTitle" class="mini-title">b min 160</div>
+      <div id="miniSub" class="mini-sub">Lunn • R$ 50,00</div>
+    </div>
+    <button class="mini-dl-btn" onclick="event.stopPropagation(); openDownloadModal(currentBeatId)" title="Comprar Beat">
+      🛒
+    </button>
+    <button id="miniPlayBtn" class="mini-play-btn" onclick="event.stopPropagation(); togglePlayPause()">
+      ▶
+    </button>
+  </div>
+
+  <!-- Dock Flutuante Celular (3 Botões) -->
+  <nav class="mobile-bottom-dock" aria-label="Navegação Principal">
+    <button id="dockBtnDiscover" class="dock-btn active" onclick="switchView('discover')" aria-label="Catálogo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 9h6M9 13h4"/></svg>
+    </button>
+
+    <button id="dockBtnPlay" class="dock-btn dock-btn-play" onclick="openMobilePlayerOrToggle()" aria-label="Player">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,5 19,12 7,19"/></svg>
+    </button>
+
+    <button id="dockBtnCollection" class="dock-btn" onclick="switchView('collection')" aria-label="Coleção e Busca">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Modal: Compra do Beat via PIX CPF (R$ 50,00 — WAV + MP3) -->
+  <div id="downloadModal" class="modal-overlay" onclick="if(event.target===this) closeDownloadModal()">
+    <div class="modal-sheet">
+      <div class="modal-sheet-head">
+        <div class="modal-beat-summary">
+          <img id="dlModalCover" src="/assets/covers/b-min-160-art1.jpg" alt="Capa" class="modal-beat-thumb" />
+          <div>
+            <span class="modal-eyebrow">COMPRAR BEAT • OURO BEATS</span>
+            <h3 id="dlModalTitle" class="modal-beat-title">b min 160</h3>
+            <span id="dlModalSpecs" class="modal-beat-specs">B min • 160 BPM • Artista: Lunn</span>
+          </div>
+        </div>
+        <button class="modal-x-btn" onclick="closeDownloadModal()">✕</button>
+      </div>
+
+      <div class="modal-price-banner modal-price-paid">
+        <div>
+          <span style="display:block; font-size:11px; color:#a1a1aa;">Pacote Completo (WAV + MP3)</span>
+          <strong style="color:#fff; font-size:13.5px;">Compra Única via PIX</strong>
+        </div>
+        <strong class="modal-price-yellow" id="dlModalPriceVal">R$ 50,00</strong>
+      </div>
+
+      <!-- Formatos Inclusos -->
+      <div class="included-formats-row">
+        <div class="inc-fmt-chip">
+          <span class="inc-badge">MP3</span>
+          <span id="dlMp3Meta">6.64 MB • 320kbps</span>
+        </div>
+        <div class="inc-fmt-chip inc-fmt-wav">
+          <span class="inc-badge inc-badge-y">WAV</span>
+          <span id="dlWavMeta">47.79 MB • 24-bit Master</span>
+        </div>
+      </div>
+
+      <!-- Licença Premium Inclusa -->
+      <div class="premium-license-chip">
+        <span class="lic-crown">👑</span>
+        <div>
+          <strong>Licença Premium Inclusa</strong>
+          <span>Você recebe a Licença Premium completa junto com os arquivos WAV + MP3 (uso comercial, plataformas e shows).</span>
+        </div>
+      </div>
+
+      <!-- Caixa Chave PIX CPF -->
+      <div class="pix-checkout-box">
+        <div class="pix-row-top">
+          <span class="pix-lbl">💠 CHAVE PIX (CPF):</span>
+          <span class="pix-holder" id="dlPixHolder">Luan Batista</span>
+        </div>
+        <div class="pix-key-copy-row">
+          <strong id="dlPixKeyVal" class="pix-key-num">09658990983</strong>
+          <button type="button" id="btnCopyBeatPix" class="btn-copy-pix-yellow" onclick="copyBeatPixKey(this)">
+            📋 Copiar Chave PIX
+          </button>
+        </div>
+      </div>
+
+      <div class="pix-steps-mini">
+        <span>1️⃣ Copie a chave PIX (CPF) e faça o pagamento de <strong>R$ 50,00</strong>.</span>
+        <span>2️⃣ Envie o comprovante no WhatsApp para receber o <strong>WAV + MP3</strong> na hora!</span>
+      </div>
+
+      <a id="dlBtnWhatsAppConfirm" href="https://wa.me/5541987062166" target="_blank" rel="noopener noreferrer" class="btn-wpp-pix-confirm">
+        <span>💬 JÁ FIZ O PIX (R$ 50,00) • ENVIAR COMPROVANTE</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal: Sobre Ouro Beats -->
+  <div id="infoModal" class="modal-overlay" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-sheet">
+      <div class="modal-sheet-head">
+        <div>
+          <span class="modal-eyebrow">CATÁLOGO OFICIAL</span>
+          <h3 class="modal-beat-title">OURO BEATS — Lunn</h3>
+        </div>
+        <button class="modal-x-btn" onclick="closeInfoModal()">✕</button>
+      </div>
+      <div style="padding-top: 12px; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; color: #a1a1aa; line-height: 1.55;">
+        <p>Bem-vindo ao catálogo oficial <strong style="color: #fff;">OURO BEATS</strong> produzido por <strong style="color: #f3fa7b;">Lunn</strong>.</p>
+        <p>Cada beat custa <strong style="color: #f3fa7b;">R$ 50,00</strong> via PIX (CPF <strong style="color: #fff;">09658990983</strong>) e libera as versões <strong style="color: #fff;">WAV 24-bit Master</strong> e <strong style="color: #fff;">MP3 320kbps</strong>.</p>
+        <div style="background: rgba(243,250,123,0.08); border: 1px solid rgba(243,250,123,0.25); border-radius: 14px; padding: 12px; color: #f3fa7b; font-size: 12.5px;">
+          🌐 Site Oficial: <strong>beat.omelhorvendedoronline.com</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioEngine" preload="metadata"></audio>
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "ouro-beats",
+  "version": "1.0.0",
+  "description": "OURO BEATS — Beatstore & Music App UI by Lunn (WAV & MP3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Lunn",
+  "license": "ISC"
+}
