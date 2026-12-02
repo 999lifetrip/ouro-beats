@@ -7,7 +7,7 @@ const PORT = parseInt(process.env.PORT || '3010', 10);
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
-const MEDIA_DIR = path.join(ROOT_DIR, 'media');
+const PREVIEWS_DIR = path.join(ROOT_DIR, 'previews');
 const BEATS_CONFIG = path.join(ROOT_DIR, 'config', 'beats.json');
 
 const MIME_TYPES = {
@@ -21,7 +21,6 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
-  '.wav': 'audio/wav',
   '.ico': 'image/x-icon'
 };
 
@@ -58,7 +57,7 @@ function sendJson(res, status, data) {
   res.end(body);
 }
 
-function streamFile(req, res, filePath, options = {}) {
+function streamFile(req, res, filePath) {
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -71,16 +70,8 @@ function streamFile(req, res, filePath, options = {}) {
     const baseHeaders = {
       'Content-Type': contentType,
       'Accept-Ranges': 'bytes',
-      'Cache-Control': options.downloadFilename ? 'no-cache' : 'public, max-age=3600'
+      'Cache-Control': 'public, max-age=3600'
     };
-
-    if (options.downloadFilename) {
-      const safeName = options.downloadFilename.replace(/["\\r\n]/g, '');
-      baseHeaders['Content-Disposition'] = `attachment; filename="${safeName}"`;
-      baseHeaders['Content-Length'] = total;
-      res.writeHead(200, baseHeaders);
-      return fs.createReadStream(filePath).pipe(res);
-    }
 
     const range = req.headers.range;
     if (range) {
@@ -97,6 +88,7 @@ function streamFile(req, res, filePath, options = {}) {
           'Content-Range': `bytes ${start}-${end}/${total}`,
           'Content-Length': end - start + 1
         });
+        if (req.method === 'HEAD') return res.end();
         return fs.createReadStream(filePath, { start, end }).pipe(res);
       }
     }
@@ -105,23 +97,34 @@ function streamFile(req, res, filePath, options = {}) {
       ...baseHeaders,
       'Content-Length': total
     });
+    if (req.method === 'HEAD') return res.end();
     fs.createReadStream(filePath).pipe(res);
   });
 }
 
 const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = decodeURIComponent(urlObj.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(urlObj.pathname);
+  } catch {
+    return sendJson(res, 400, { error: 'Endereço inválido.' });
+  }
 
   if (req.method === 'GET' && pathname === '/health') {
     return sendJson(res, 200, { ok: true, service: 'ouro-beats', port: PORT });
   }
 
   if (req.method === 'GET' && pathname === '/api/beats') {
-    const raw = loadCatalog();
-    // Never expose downloadSecret to public API clients
-    const { downloadSecret, ...publicCatalog } = raw;
-    return sendJson(res, 200, publicCatalog);
+    const { downloadSecret, beats, ...catalog } = loadCatalog();
+    const publicBeats = beats.map(beat => ({
+      ...beat,
+      previewUrl: '/previews/' + beat.id + '.mp3',
+      formats: Object.fromEntries(Object.entries(beat.formats).map(([name, format]) => [
+        name, { label: format.label, quality: format.quality, sizeMB: format.sizeMB }
+      ]))
+    }));
+    return sendJson(res, 200, { ...catalog, beats: publicBeats });
   }
 
   // Incrementa play counter em memória
@@ -134,45 +137,24 @@ const server = http.createServer((req, res) => {
     return sendJson(res, 200, { ok: true, plays: beat.plays });
   }
 
-  // Download direto protegido por ID e formato (/download/:id/:format)
-  const dlMatch = pathname.match(/^\/download\/([a-z0-9-]+)\/(mp3|wav)$/i);
-  if (req.method === 'GET' && dlMatch) {
-    const [, beatId, fmtRaw] = dlMatch;
-    const fmt = fmtRaw.toLowerCase();
-    const catalog = loadCatalog();
-    const beat = catalog.beats.find(b => b.id === beatId);
-    if (!beat || !beat.formats || !beat.formats[fmt]) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Formato ou beat não encontrado.');
-    }
-    if ((beat.price || 0) > 0) {
-      const providedKey = urlObj.searchParams.get('key') || req.headers['x-download-key'] || '';
-      if (!catalog.downloadSecret || providedKey !== catalog.downloadSecret) {
-        return sendJson(res, 402, {
-          error: 'Pagamento necessário via PIX para liberar download.',
-          priceFormatted: beat.priceFormatted || 'R$ 50,00',
-          pixKey: catalog.pixKey
-        });
-      }
-    }
-    const formatInfo = beat.formats[fmt];
-    const relMedia = formatInfo.url.replace(/^\/media\//, '');
-    const filePath = safeResolve(MEDIA_DIR, relMedia);
-    if (!filePath) {
-      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Acesso negado.');
-    }
-    return streamFile(req, res, filePath, { downloadFilename: formatInfo.filename });
+  // Bloqueio explícito das rotas antigas de mídia e download público
+  if (/^\/(?:media|download)(?:\/|$)/i.test(pathname)) {
+    res.writeHead(404, { 'Cache-Control': 'no-store' });
+    return res.end();
   }
 
-  // Streaming de áudio (/media/*)
-  if (req.method === 'GET' && pathname.startsWith('/media/')) {
-    const filePath = safeResolve(MEDIA_DIR, pathname.slice('/media/'.length));
-    if (!filePath) {
-      res.writeHead(403);
-      return res.end('Forbidden');
+  // Streaming exclusivo de prévias de 30s (/previews/:id.mp3)
+  if (pathname.startsWith('/previews/')) {
+    const match = /^\/previews\/([a-z0-9-]+)\.mp3$/.exec(pathname);
+    if (!match || !loadCatalog().beats.some(beat => beat.id === match[1])) {
+      res.writeHead(404);
+      return res.end();
     }
-    return streamFile(req, res, filePath);
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(405, { Allow: 'GET, HEAD' });
+      return res.end();
+    }
+    return streamFile(req, res, path.join(PREVIEWS_DIR, match[1] + '.mp3'));
   }
 
   // Assets & Capas (/assets/*)
@@ -200,7 +182,7 @@ const server = http.createServer((req, res) => {
   res.end('Method Not Allowed');
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, process.env.HOST || '0.0.0.0', () => {
   console.log(`🔥 [OURO BEATS] Servidor rodando em http://localhost:${PORT}`);
   console.log(`🎧 Domínio alvo: beat.omelhorvendedoronline.com.br`);
 });

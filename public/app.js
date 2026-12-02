@@ -10,7 +10,6 @@ let CATALOG_META = {
 };
 let BEATS = [];
 let currentBeatId = null;
-let currentStreamFormat = 'mp3'; // 'mp3' (stream leve) ou 'wav' (lossless)
 let currentView = 'discover';
 let isPlaying = false;
 let searchTerm = '';
@@ -170,26 +169,25 @@ function loadBeatIntoPlayer(beatId, autoPlay = true) {
   currentBeatId = beat.id;
 
   const activeArt = beat.cover;
-  const fmtObj = (beat.formats && beat.formats[currentStreamFormat]) || beat.formats.mp3;
 
   document.getElementById('playerFullArt').src = activeArt;
   document.getElementById('playerTitle').textContent = beat.title;
   document.getElementById('playerArtist').textContent = `${beat.artist} • ${beat.producer}`;
   document.getElementById('playerPriceTag').textContent = beat.priceFormatted;
   document.getElementById('playerMetaLine').textContent = `${beat.artist} · ${beat.bpm} BPM · ${beat.key}`;
-  document.getElementById('playerTimeTotal').textContent = beat.duration;
+  document.getElementById('playerTimeTotal').textContent = Number.isFinite(audio.duration) && isSameBeat ? formatTime(audio.duration) : '0:00';
 
   document.getElementById('miniArt').src = activeArt;
   document.getElementById('miniTitle').textContent = beat.title;
-  document.getElementById('miniSub').textContent = `${beat.artist} • ${currentStreamFormat.toUpperCase()} • ${beat.priceFormatted}`;
+  document.getElementById('miniSub').textContent = `${beat.artist} • Prévia • ${beat.priceFormatted}`;
   document.getElementById('mobileMiniPlayer').classList.remove('hidden');
 
   renderWaveformBars(beat.waveform || []);
 
-  const targetUrl = new URL(fmtObj.url, window.location.origin).href;
+  const targetUrl = new URL(beat.previewUrl, window.location.origin).href;
   if (audio.src !== targetUrl) {
     const prevTime = isSameBeat ? audio.currentTime : 0;
-    audio.src = fmtObj.url;
+    audio.src = beat.previewUrl;
     audio.load();
     if (isSameBeat && prevTime > 0) {
       audio.addEventListener('loadedmetadata', () => {
@@ -225,7 +223,7 @@ function updateWaveformProgress() {
   const wrap = document.getElementById('waveformContainer');
   if (!wrap) return;
   const bars = wrap.querySelectorAll('.wave-bar');
-  const duration = audio.duration || getBeatById(currentBeatId)?.durationSec || 1;
+  const duration = audio.duration || 1;
   const ratio = Math.max(0, Math.min(1, audio.currentTime / duration));
   const activeCount = Math.floor(ratio * bars.length);
   bars.forEach((bar, i) => {
@@ -243,7 +241,7 @@ function updateWaveformProgress() {
   const seekAt = (clientX) => {
     const rect = wrap.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const duration = audio.duration || getBeatById(currentBeatId)?.durationSec || 0;
+    const duration = audio.duration || 0;
     if (duration > 0) {
       audio.currentTime = ratio * duration;
       updateWaveformProgress();
@@ -297,16 +295,6 @@ function nextBeat() {
   const idx = BEATS.findIndex(b => b.id === currentBeatId);
   const nextIdx = (idx + 1) % BEATS.length;
   loadBeatIntoPlayer(BEATS[nextIdx].id, true);
-}
-
-function setStreamFormat(fmt) {
-  if (fmt !== 'mp3' && fmt !== 'wav') return;
-  currentStreamFormat = fmt;
-  document.getElementById('btnStreamMp3').classList.toggle('active', fmt === 'mp3');
-  document.getElementById('btnStreamWav').classList.toggle('active', fmt === 'wav');
-  const wasPlaying = !audio.paused;
-  loadBeatIntoPlayer(currentBeatId, wasPlaying);
-  showToast(`Player alternado para ${fmt.toUpperCase()}`);
 }
 
 function updatePlayButtonsUI() {
@@ -439,18 +427,14 @@ async function incrementPlayCount(beatId) {
 }
 
 // Eventos de Áudio
+audio.addEventListener('loadedmetadata', () => {
+  document.getElementById('playerTimeTotal').textContent = formatTime(audio.duration);
+});
 audio.addEventListener('timeupdate', updateWaveformProgress);
 audio.addEventListener('ended', nextBeat);
 audio.addEventListener('play', () => { isPlaying = true; updatePlayButtonsUI(); });
 audio.addEventListener('pause', () => { isPlaying = false; updatePlayButtonsUI(); });
-audio.addEventListener('error', () => {
-  if (currentStreamFormat === 'wav') {
-    currentStreamFormat = 'mp3';
-    document.getElementById('btnStreamMp3')?.classList.add('active');
-    document.getElementById('btnStreamWav')?.classList.remove('active');
-    loadBeatIntoPlayer(currentBeatId, true);
-  }
-});
+audio.addEventListener('error', () => showToast('Prévia indisponível.'));
 
 document.getElementById('beatSearchInput')?.addEventListener('input', (e) => {
   searchTerm = e.target.value || '';

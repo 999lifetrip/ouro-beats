@@ -214,12 +214,9 @@
           </button>
         </div>
 
-        <!-- Prévia WAV/MP3 & Botão Comprar -->
+        <!-- Prévia & Botão Comprar -->
         <div class="player-format-strip">
-          <div class="stream-format-switch">
-            <button id="btnStreamMp3" class="fmt-pill active" onclick="setStreamFormat('mp3')">Ouvir MP3</button>
-            <button id="btnStreamWav" class="fmt-pill" onclick="setStreamFormat('wav')">Ouvir WAV</button>
-          </div>
+          <span class="fmt-pill active">Prévia</span>
           <button class="btn-get-beat-pill" onclick="openDownloadModal(currentBeatId)">
             <span>🛒 Comprar Beat (R$ 50,00)</span>
           </button>
@@ -319,7 +316,7 @@
 
       <div class="pix-steps-mini">
         <span>1️⃣ Copie a chave PIX (CPF) e faça o pagamento de <strong>R$ 50,00</strong>.</span>
-        <span>2️⃣ Envie o comprovante no WhatsApp para receber o <strong>WAV + MP3</strong> na hora!</span>
+        <span>2️⃣ Envie o comprovante no WhatsApp. O envio do <strong>WAV + MP3</strong> acontece após a confirmação manual do PIX.</span>
       </div>
 
       <a id="dlBtnWhatsAppConfirm" href="https://wa.me/5541987062166" target="_blank" rel="noopener noreferrer" class="btn-wpp-pix-confirm">
@@ -349,6 +346,6 @@
   </div>
 
   <audio id="audioEngine" preload="metadata"></audio>
-  <script src="/app.js?v=4"></script>
+  <script src="/app.js?v=5-previews"></script>
 </body>
 </html>

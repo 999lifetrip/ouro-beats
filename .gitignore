@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.bak
+*.log
+media/
+**/*.wav
+**/*.WAV

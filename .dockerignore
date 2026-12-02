@@ -2,3 +2,6 @@ node_modules
 .git
 *.bak
 *.log
+media/
+**/*.wav
+**/*.WAV
