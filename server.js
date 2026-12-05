@@ -167,6 +167,11 @@ const server = http.createServer((req, res) => {
     return streamFile(req, res, filePath);
   }
 
+  // Página isolada da Biblioteca Promo (/promo e /promo/) sem alterar a home
+  if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/promo' || pathname === '/promo/')) {
+    return streamFile(req, res, path.join(PUBLIC_DIR, 'promo', 'index.html'));
+  }
+
   // Arquivos estáticos em public/ ou fallback para SPA index.html
   if (req.method === 'GET') {
     const targetRel = pathname === '/' ? 'index.html' : pathname.slice(1);

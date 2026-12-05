@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OURO BEATS // Biblioteca Promo — R$ 5,00 por Beat (Mín. 2 = R$ 10)</title>
+  <meta name="description" content="Biblioteca de beats Ouro Beats por Lunn. Ouça as prévias, escolha no mínimo 2 beats a R$ 5,00 cada e feche seu pack por R$ 10,00 no PIX." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <link rel="icon" type="image/png" href="/assets/logo-ouro.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/promo/promo.css?v=1" />
+</head>
+<body>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="toast" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Atualizado!</span>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="promo-topbar">
+    <div class="topbar-inner">
+      <a href="/promo" class="brand-lockup" aria-label="Ouro Beats Biblioteca Promo">
+        <img src="/assets/logo-ouro.png?v=1" alt="Ouro Beats" class="brand-logo" />
+        <div class="brand-copy">
+          <span class="brand-title">OURO BEATS <span class="promo-tag">BIBLIOTECA</span></span>
+          <span class="brand-sub">por <strong>Lunn</strong> • Seleção rápida de beats</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="promo-rule-pill">
+          <span class="rule-dot"></span>
+          <span>R$ 5,00 / beat • Mín. 2 (PIX R$ 10,00)</span>
+        </div>
+        <a href="/" class="catalog-link-btn" title="Ir para o catálogo completo">
+          <span>Catálogo Principal</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="promo-shell">
+
+    <!-- Banner Hero da Biblioteca -->
+    <section class="library-hero">
+      <div class="hero-left">
+        <div class="hero-kicker">PACK PERSONALIZADO • PROMOÇÃO LIMITADA</div>
+        <h1 class="hero-title">Monte seu Pack de Beats por <span class="highlight">R$ 5,00</span> cada</h1>
+        <p class="hero-desc">
+          Dê play direto nas formas de onda para testar os 21 beats de <strong>Lunn</strong>.
+          Selecione <strong>no mínimo 2 beats</strong> para liberar o pagamento de <strong>R$ 10,00 no PIX</strong> (ou adicione mais por +R$ 5,00 cada).
+        </p>
+        <div class="hero-metrics">
+          <div class="metric-chip"><strong>21</strong> beats no catálogo</div>
+          <div class="metric-chip"><strong>R$ 5,00</strong> por beat</div>
+          <div class="metric-chip"><strong>Mín. 2 beats</strong> (PIX R$ 10,00)</div>
+          <div class="metric-chip"><strong>Entrega</strong> via WhatsApp</div>
+        </div>
+      </div>
+
+      <div class="hero-status-card" id="heroPackStatus">
+        <div class="status-card-top">
+          <span class="status-label">REGRA DO PACK</span>
+          <span class="status-badge locked" id="heroLockBadge">Faltam 2 beats</span>
+        </div>
+        <div class="status-price-line">
+          <span class="big-price" id="heroTotalDisplay">R$ 0,00</span>
+          <span class="unit-note">• <span id="heroCountDisplay">0</span> beats marcados</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="heroProgressFill" style="width: 0%"></div>
+        </div>
+        <p class="status-hint" id="heroHintText">Marque pelo menos 2 beats na lista abaixo para liberar o PIX de R$ 10,00.</p>
+      </div>
+    </section>
+
+    <!-- Barra de Busca e Filtros -->
+    <section class="library-controls" aria-label="Filtros da biblioteca">
+      <div class="search-box">
+        <svg class="search-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar por tom, nota ou BPM (ex: D min, 140, B min)..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-input-btn" type="button" hidden aria-label="Limpar busca">×</button>
+      </div>
+
+      <div class="filter-groups">
+        <div class="chip-group" role="group" aria-label="Filtrar por escala">
+          <button class="filter-chip active" data-scale="all" type="button">Todos</button>
+          <button class="filter-chip" data-scale="min" type="button">Menor (min)</button>
+          <button class="filter-chip" data-scale="maj" type="button">Maior (maj)</button>
+        </div>
+
+        <div class="chip-group" role="group" aria-label="Filtrar por andamento">
+          <button class="filter-chip active" data-bpm="all" type="button">Todo BPM</button>
+          <button class="filter-chip" data-bpm="slow" type="button">Até 129</button>
+          <button class="filter-chip" data-bpm="mid" type="button">130–145</button>
+          <button class="filter-chip" data-bpm="fast" type="button">146+</button>
+        </div>
+
+        <button id="onlySelectedBtn" class="filter-chip selected-only-btn" type="button">
+          <span>Só selecionados</span>
+          <span class="chip-counter" id="onlySelectedCount">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Grade Principal: Lista da Biblioteca + Painel do Pack -->
+    <div class="workspace-grid">
+
+      <!-- Coluna Esquerda: Player em Lista de Biblioteca -->
+      <section class="library-panel" aria-label="Lista de beats disponíveis">
+        <div class="list-header">
+          <div class="col-num">#</div>
+          <div class="col-beat">BEAT / TOM &amp; BPM</div>
+          <div class="col-wave">PRÉVIA WAVEFORM (CLIQUE PARA OUVIR / AVANÇAR)</div>
+          <div class="col-price">PREÇO</div>
+          <div class="col-select">SELEÇÃO</div>
+        </div>
+
+        <div id="trackList" class="track-list">
+          <div class="loading-state">Carregando biblioteca de beats...</div>
+        </div>
+      </section>
+
+      <!-- Coluna Direita (Desktop): Carrinho / Montador do Pack -->
+      <aside class="pack-sidebar" aria-label="Resumo do pack selecionado">
+        <div class="pack-card">
+          <div class="pack-card-head">
+            <div>
+              <span class="pack-eyebrow">SEU PACK PROMO</span>
+              <h2 class="pack-title">Beats Escolhidos</h2>
+            </div>
+            <span class="pack-count-pill" id="sidebarCountPill">0 / 2 mín.</span>
+          </div>
+
+          <div class="pack-progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+            </div>
+            <div class="pack-progress-caption" id="sidebarRuleCaption">
+              Escolha <strong>2 beats</strong> para liberar o PIX de <strong>R$ 10,00</strong>
+            </div>
+          </div>
+
+          <div class="pack-selected-list" id="sidebarSelectedList">
+            <div class="empty-pack-state">
+              <div class="empty-pack-icon">🎧</div>
+              <p>Nenhum beat marcado ainda.</p>
+              <span>Clique em <strong>+ R$ 5</strong> ao lado dos beats que você quer levar.</span>
+            </div>
+          </div>
+
+          <div class="pack-summary-box">
+            <div class="summary-row">
+              <span>Beats selecionados</span>
+              <strong id="sidebarQty">0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Valor unitário promo</span>
+              <strong>R$ 5,00</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total no PIX</span>
+              <strong id="sidebarTotal">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="pack-actions">
+            <button id="sidebarCheckoutBtn" class="checkout-btn" type="button" disabled>
+              Selecione no mínimo 2 beats (R$ 10,00)
+            </button>
+            <button id="clearPackBtn" class="clear-pack-btn" type="button" hidden>
+              Limpar seleção
+            </button>
+          </div>
+
+          <div class="pack-security-note">
+            PIX direto para <strong>Luan Batista</strong> • Envio dos arquivos no WhatsApp <strong>(41) 8706-2166</strong>.
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Barra Fixa Inferior: Player Contínuo + Barra Rápida Mobile do Pack -->
+  <div class="sticky-bottom-dock">
+    <!-- Resumo Rápido do Pack no Mobile (< 1080px) -->
+    <div class="mobile-pack-bar" id="mobilePackBar">
+      <button type="button" class="mobile-pack-info" id="openDrawerBtn">
+        <span class="mobile-pack-badge" id="mobileCountBadge">0/2</span>
+        <span class="mobile-pack-copy">
+          <strong id="mobilePackHeadline">Escolha min. 2 beats</strong>
+          <small id="mobilePackSub">R$ 5,00 cada • PIX mín. R$ 10,00</small>
+        </span>
+      </button>
+      <button type="button" class="mobile-checkout-btn" id="mobileCheckoutBtn" disabled>
+        PIX R$ 10,00
+      </button>
+    </div>
+
+    <!-- Player Fixo de Prévia -->
+    <div class="player-bar" id="playerBar">
+      <div class="player-track">
+        <img id="playerCover" src="/assets/logo-ouro.png?v=1" alt="Capa do beat" class="player-cover" />
+        <div class="player-meta">
+          <div class="player-title" id="playerTitle">Escolha um beat para ouvir</div>
+          <div class="player-sub" id="playerSub">Lunn • Prévia 30s</div>
+        </div>
+        <button id="playerSelectBtn" class="player-add-btn" type="button" title="Adicionar ou remover este beat do pack" disabled>
+          + R$ 5
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-transport">
+          <button id="prevBtn" class="transport-btn" type="button" aria-label="Beat anterior" title="Beat anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="playPauseBtn" class="play-main-btn" type="button" aria-label="Reproduzir ou pausar">
+            <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button id="nextBtn" class="transport-btn" type="button" aria-label="Próximo beat" title="Próximo beat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+        <div class="player-scrubber">
+          <span class="time-label" id="currentTime">0:00</span>
+          <input id="seekRange" class="seek-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso da prévia" />
+          <span class="time-label" id="totalTime">0:30</span>
+        </div>
+      </div>
+
+      <div class="player-volume">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <input id="volumeRange" class="volume-slider" type="range" min="0" max="1" step="0.02" value="0.9" aria-label="Volume" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Drawer Mobile do Pack Selecionado -->
+  <div id="packDrawerModal" class="modal-backdrop" hidden>
+    <div class="modal-card drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">PACK PROMO SELECIONADO</span>
+          <h3 id="drawerTitle">Seus Beats Escolhidos</h3>
+        </div>
+        <button class="modal-close-btn" type="button" id="closeDrawerBtn" aria-label="Fechar">×</button>
+      </div>
+      <div class="drawer-list" id="drawerSelectedList"></div>
+      <div class="drawer-footer">
+        <div class="summary-row total-row">
+          <span id="drawerQtyLabel">0 beats (mínimo 2)</span>
+          <strong id="drawerTotalLabel">R$ 0,00</strong>
+        </div>
+        <button id="drawerCheckoutBtn" class="checkout-btn" type="button" disabled>
+          Selecione no mínimo 2 beats (R$ 10,00)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Checkout PIX -->
+  <div id="pixModal" class="modal-backdrop" hidden>
+    <div class="modal-card pix-modal-card" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">LIBERAÇÃO VIA PIX • OURO BEATS</span>
+          <h3 id="pixModalTitle">Fechar Pack Promo</h3>
+        </div>
+        <button class="modal-close-btn" type="button" id="closePixModalBtn" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="pix-order-summary">
+        <div class="pix-amount-banner">
+          <div>
+            <span class="pix-banner-label">VALOR TOTAL DO PACK</span>
+            <div class="pix-banner-value" id="modalTotalValue">R$ 10,00</div>
+          </div>
+          <div class="pix-banner-count" id="modalBeatCount">2 beats • R$ 5,00/un</div>
+        </div>
+        <div class="pix-chosen-chips" id="modalChosenList"></div>
+      </div>
+
+      <div class="pix-box">
+        <div class="pix-step-title">1. Faça o PIX no valor exato acima</div>
+        <div class="pix-detail-grid">
+          <div class="pix-detail-item">
+            <span>Favorecido</span>
+            <strong id="modalPixHolder">Luan Batista</strong>
+          </div>
+          <div class="pix-detail-item">
+            <span>Tipo da Chave</span>
+            <strong id="modalPixType">CPF</strong>
+          </div>
+        </div>
+
+        <div class="pix-key-row">
+          <code id="modalPixKey">09658990983</code>
+          <button id="copyPixKeyBtn" class="copy-pill-btn" type="button">Copiar Chave CPF</button>
+        </div>
+
+        <button id="copyPixPayloadBtn" class="copy-brcode-btn" type="button">
+          Copiar PIX Copia e Cola (<span id="copyPayloadAmount">R$ 10,00</span>)
+        </button>
+      </div>
+
+      <div class="pix-whatsapp-box">
+        <div class="pix-step-title">2. Envie o comprovante para receber seus beats</div>
+        <p class="pix-wa-note">
+          O botão abaixo já abre seu WhatsApp com a lista exata dos beats escolhidos pronta para enviar para <strong>(41) 8706-2166</strong>.
+        </p>
+        <a id="whatsappSendBtn" class="whatsapp-cta-btn" href="#" target="_blank" rel="noopener noreferrer">
+          Já fiz o PIX — Receber Meus Beats no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioEngine" preload="metadata" crossorigin="anonymous"></audio>
+  <script src="/promo/promo.js?v=1"></script>
+</body>
+</html>
