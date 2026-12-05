@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>OURO BEATS // Biblioteca Promo — R$ 5,00 por Beat (Mín. 2 = R$ 10)</title>
-  <meta name="description" content="Biblioteca de beats Ouro Beats por Lunn. Ouça as prévias, escolha no mínimo 2 beats a R$ 5,00 cada e feche seu pack por R$ 10,00 no PIX." />
+  <title>OURO BEATS // Biblioteca Promo — Beats de Trap por R$ 5,00</title>
+  <meta name="description" content="Biblioteca de beats Ouro Beats por Lunn para MCs e quem tá começando no Trap. Beats de qualidade por R$ 5,00 cada." />
   <meta name="theme-color" content="#0c0c0e" />
   <link rel="icon" type="image/png" href="/assets/logo-ouro.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/promo/promo.css?v=1" />
+  <link rel="stylesheet" href="/promo/promo.css?v=2" />
 </head>
 <body>
 
@@ -34,7 +34,7 @@
       <div class="topbar-actions">
         <div class="promo-rule-pill">
           <span class="rule-dot"></span>
-          <span>R$ 5,00 / beat • Mín. 2 (PIX R$ 10,00)</span>
+          <span>R$ 5,00 cada beat • Comece no Trap</span>
         </div>
         <a href="/" class="catalog-link-btn" title="Ir para o catálogo completo">
           <span>Catálogo Principal</span>
@@ -46,36 +46,11 @@
 
   <main class="promo-shell">
 
-    <!-- Banner Hero da Biblioteca -->
-    <section class="library-hero">
-      <div class="hero-left">
-        <div class="hero-kicker">PACK PERSONALIZADO • PROMOÇÃO LIMITADA</div>
-        <h1 class="hero-title">Monte seu Pack de Beats por <span class="highlight">R$ 5,00</span> cada</h1>
-        <p class="hero-desc">
-          Dê play direto nas formas de onda para testar os 21 beats de <strong>Lunn</strong>.
-          Selecione <strong>no mínimo 2 beats</strong> para liberar o pagamento de <strong>R$ 10,00 no PIX</strong> (ou adicione mais por +R$ 5,00 cada).
-        </p>
-        <div class="hero-metrics">
-          <div class="metric-chip"><strong>21</strong> beats no catálogo</div>
-          <div class="metric-chip"><strong>R$ 5,00</strong> por beat</div>
-          <div class="metric-chip"><strong>Mín. 2 beats</strong> (PIX R$ 10,00)</div>
-          <div class="metric-chip"><strong>Entrega</strong> via WhatsApp</div>
-        </div>
-      </div>
-
-      <div class="hero-status-card" id="heroPackStatus">
-        <div class="status-card-top">
-          <span class="status-label">REGRA DO PACK</span>
-          <span class="status-badge locked" id="heroLockBadge">Faltam 2 beats</span>
-        </div>
-        <div class="status-price-line">
-          <span class="big-price" id="heroTotalDisplay">R$ 0,00</span>
-          <span class="unit-note">• <span id="heroCountDisplay">0</span> beats marcados</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="heroProgressFill" style="width: 0%"></div>
-        </div>
-        <p class="status-hint" id="heroHintText">Marque pelo menos 2 beats na lista abaixo para liberar o PIX de R$ 10,00.</p>
+    <!-- Abertura Compacta (Beats logo de cara na tela) -->
+    <section class="compact-opener">
+      <div class="opener-text">
+        <h1 class="opener-title">Beats de Trap a <span class="highlight">R$ 5,00</span> pra você soltar sua voz</h1>
+        <p class="opener-sub">Dê o play abaixo, escute os beats do <strong>Lunn</strong> e marque os que você quer levar.</p>
       </div>
     </section>
 
@@ -170,8 +145,8 @@
           </div>
 
           <div class="pack-actions">
-            <button id="sidebarCheckoutBtn" class="checkout-btn" type="button" disabled>
-              Selecione no mínimo 2 beats (R$ 10,00)
+            <button id="sidebarCheckoutBtn" class="checkout-btn is-locked" type="button" aria-disabled="true">
+              Marque 2 beats para fechar PIX (R$ 10)
             </button>
             <button id="clearPackBtn" class="clear-pack-btn" type="button" hidden>
               Limpar seleção
@@ -185,6 +160,50 @@
       </aside>
 
     </div>
+
+    <!-- Seção Persuasiva Abaixo dos Beats (Para MCs Começando no Trap) -->
+    <section class="mc-persuasion-section" aria-label="Sobre os beats de R$ 5 para MCs">
+      <div class="persuasion-main">
+        <span class="hero-kicker">PRA QUEM TÁ COMEÇANDO NA CENA</span>
+        <h2 class="persuasion-title">Seu primeiro som no Trap não precisa esperar ter <span class="highlight">R$ 100</span> no bolso.</h2>
+        <p class="persuasion-copy">
+          Todo MC que hoje tá tocando forte começou assim: testando flow de madrugada, escrevendo em cima de beat acessível e colocando a voz pra fora sem travar por falta de verba.
+          Aqui na biblioteca do <strong>Lunn</strong>, cada beat sai por <strong>R$ 5,00</strong> — qualidade de estúdio pronta pra você gravar no celular, no BandLab ou no mic de estúdio e soltar sua guia ainda hoje.
+        </p>
+        <div class="persuasion-points">
+          <div class="point-card">
+            <strong>🎤 Espaço limpo pra voz</strong>
+            <span>Mixagens equilibradas pra sua rima encaixar forte, do freestyle à track oficial.</span>
+          </div>
+          <div class="point-card">
+            <strong>💸 Preço de cena independente</strong>
+            <span>Só R$ 5,00 cada beat (mínimo 2 no pack por R$ 10,00) pra você nunca parar de produzir.</span>
+          </div>
+          <div class="point-card">
+            <strong>⚡ Receba direto no WhatsApp</strong>
+            <span>Escolheu, mandou o PIX, o Lunn libera os seus beats na hora pelo WhatsApp.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-status-card" id="heroPackStatus">
+        <div class="status-card-top">
+          <span class="status-label">RESUMO DO SEU PACK</span>
+          <span class="status-badge locked" id="heroLockBadge">Escolha 2 beats</span>
+        </div>
+        <div class="status-price-line">
+          <span class="big-price" id="heroTotalDisplay">R$ 0,00</span>
+          <span class="unit-note">• <span id="heroCountPhrase">0 beats escolhidos</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="heroProgressFill" style="width: 0%"></div>
+        </div>
+        <p class="status-hint" id="heroHintText">Marque os beats na lista acima para montar seu pack de R$ 5,00 cada.</p>
+        <button id="bottomCheckoutBtn" class="checkout-btn is-locked" type="button" aria-disabled="true">
+          Marque 2 beats para fechar PIX (R$ 10)
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- Barra Fixa Inferior: Player Contínuo + Barra Rápida Mobile do Pack -->
@@ -194,12 +213,12 @@
       <button type="button" class="mobile-pack-info" id="openDrawerBtn">
         <span class="mobile-pack-badge" id="mobileCountBadge">0/2</span>
         <span class="mobile-pack-copy">
-          <strong id="mobilePackHeadline">Escolha min. 2 beats</strong>
-          <small id="mobilePackSub">R$ 5,00 cada • PIX mín. R$ 10,00</small>
+          <strong id="mobilePackHeadline">Escolha seus beats na lista</strong>
+          <small id="mobilePackSub">R$ 5,00 cada • toque para marcar</small>
         </span>
       </button>
-      <button type="button" class="mobile-checkout-btn" id="mobileCheckoutBtn" disabled>
-        PIX R$ 10,00
+      <button type="button" class="mobile-checkout-btn is-locked" id="mobileCheckoutBtn" aria-disabled="true">
+        Escolher 2
       </button>
     </div>
 
@@ -259,8 +278,8 @@
           <span id="drawerQtyLabel">0 beats (mínimo 2)</span>
           <strong id="drawerTotalLabel">R$ 0,00</strong>
         </div>
-        <button id="drawerCheckoutBtn" class="checkout-btn" type="button" disabled>
-          Selecione no mínimo 2 beats (R$ 10,00)
+        <button id="drawerCheckoutBtn" class="checkout-btn is-locked" type="button" aria-disabled="true">
+          Escolha 2 beats para fechar PIX (R$ 10)
         </button>
       </div>
     </div>
@@ -324,6 +343,6 @@
   </div>
 
   <audio id="audioEngine" preload="metadata" crossorigin="anonymous"></audio>
-  <script src="/promo/promo.js?v=1"></script>
+  <script src="/promo/promo.js?v=2"></script>
 </body>
 </html>

@@ -196,18 +196,40 @@ a {
   padding: 18px 16px 175px;
 }
 
-/* Hero */
-.library-hero {
+/* Compact Top Opener (Beats visíveis imediatamente no topo) */
+.compact-opener {
+  margin-bottom: 12px;
+  padding: 2px 2px 4px;
+}
+.opener-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3.4vw, 27px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.opener-title .highlight {
+  color: var(--accent-yellow);
+}
+.opener-sub {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Seção Persuasiva (Abaixo dos Beats) */
+.mc-persuasion-section {
+  margin-top: 26px;
   background:
-    radial-gradient(circle at top right, rgba(243, 250, 123, 0.15), transparent 46%),
-    linear-gradient(145deg, #17171d 0%, #101014 100%);
+    radial-gradient(circle at top right, rgba(243, 250, 123, 0.14), transparent 48%),
+    linear-gradient(145deg, #17171e 0%, #101014 100%);
   border: 1px solid var(--border-subtle);
   border-radius: 22px;
   padding: 20px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 20px;
+  align-items: start;
 }
 .hero-kicker {
   display: inline-block;
@@ -217,38 +239,45 @@ a {
   color: var(--accent-yellow);
   margin-bottom: 8px;
 }
-.hero-title {
+.persuasion-title {
   font-family: var(--font-display);
-  font-size: clamp(24px, 4vw, 34px);
-  line-height: 1.12;
+  font-size: clamp(22px, 3.6vw, 31px);
+  line-height: 1.14;
   font-weight: 800;
   margin-bottom: 10px;
 }
-.hero-title .highlight {
+.persuasion-title .highlight {
   color: var(--accent-yellow);
 }
-.hero-desc {
+.persuasion-copy {
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text-secondary);
   max-width: 68ch;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
-.hero-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.persuasion-points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
-.metric-chip {
-  background: rgba(255, 255, 255, 0.04);
+.point-card {
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  padding: 6px 11px;
-  font-size: 12px;
-  color: var(--text-secondary);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.metric-chip strong {
+.point-card strong {
+  font-size: 13.5px;
   color: var(--text-primary);
+}
+.point-card span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
 .hero-status-card {
@@ -812,14 +841,21 @@ a {
   color: var(--ink-dark);
   transition: transform 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
 }
-.checkout-btn:hover:not(:disabled) {
+.checkout-btn:hover:not(:disabled):not(.is-locked) {
   background: var(--accent-yellow-hover);
   transform: translateY(-1px);
 }
-.checkout-btn:disabled {
+.checkout-btn:disabled,
+.checkout-btn.is-locked {
   background: rgba(255, 255, 255, 0.08);
-  color: var(--text-muted);
-  cursor: not-allowed;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+.checkout-btn.is-locked.needs-one {
+  background: rgba(243, 250, 123, 0.12);
+  color: var(--accent-yellow);
+  border-color: rgba(243, 250, 123, 0.38);
 }
 .clear-pack-btn {
   background: transparent;
@@ -862,7 +898,16 @@ a {
   gap: 10px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(243, 250, 123, 0.06);
+  background: rgba(243, 250, 123, 0.05);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.mobile-pack-bar.needs-one {
+  background: rgba(243, 250, 123, 0.13);
+  border-bottom-color: rgba(243, 250, 123, 0.32);
+}
+.mobile-pack-bar.is-ready {
+  background: rgba(74, 222, 128, 0.12);
+  border-bottom-color: rgba(74, 222, 128, 0.3);
 }
 .mobile-pack-info {
   flex: 1;
@@ -917,10 +962,16 @@ a {
   cursor: pointer;
   flex-shrink: 0;
 }
-.mobile-checkout-btn:disabled {
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--text-muted);
-  cursor: not-allowed;
+.mobile-checkout-btn:disabled,
+.mobile-checkout-btn.is-locked {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.mobile-checkout-btn.is-locked.needs-one {
+  background: rgba(243, 250, 123, 0.14);
+  color: var(--accent-yellow);
+  border-color: rgba(243, 250, 123, 0.42);
 }
 
 /* Player Bar */
@@ -1275,9 +1326,12 @@ a {
   .promo-rule-pill {
     display: inline-flex;
   }
-  .library-hero {
+  .mc-persuasion-section {
     grid-template-columns: 1.45fr 0.95fr;
-    padding: 24px 26px;
+    padding: 26px 28px;
+  }
+  .persuasion-points {
+    grid-template-columns: repeat(3, 1fr);
   }
   .library-controls {
     flex-direction: row;

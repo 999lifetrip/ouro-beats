@@ -32,9 +32,10 @@
     heroPackStatus: document.getElementById('heroPackStatus'),
     heroLockBadge: document.getElementById('heroLockBadge'),
     heroTotalDisplay: document.getElementById('heroTotalDisplay'),
-    heroCountDisplay: document.getElementById('heroCountDisplay'),
+    heroCountPhrase: document.getElementById('heroCountPhrase'),
     heroProgressFill: document.getElementById('heroProgressFill'),
     heroHintText: document.getElementById('heroHintText'),
+    bottomCheckoutBtn: document.getElementById('bottomCheckoutBtn'),
 
     sidebarCountPill: document.getElementById('sidebarCountPill'),
     sidebarProgressFill: document.getElementById('sidebarProgressFill'),
@@ -45,6 +46,7 @@
     sidebarCheckoutBtn: document.getElementById('sidebarCheckoutBtn'),
     clearPackBtn: document.getElementById('clearPackBtn'),
 
+    mobilePackBar: document.getElementById('mobilePackBar'),
     mobileCountBadge: document.getElementById('mobileCountBadge'),
     mobilePackHeadline: document.getElementById('mobilePackHeadline'),
     mobilePackSub: document.getElementById('mobilePackSub'),
@@ -294,35 +296,52 @@
     `).join('');
   }
 
+  function setCheckoutButtonState(btn, unlocked, needsOne, unlockedText, lockedText) {
+    btn.classList.toggle('is-locked', !unlocked);
+    btn.classList.toggle('needs-one', !unlocked && needsOne);
+    btn.setAttribute('aria-disabled', String(!unlocked));
+    btn.textContent = unlocked ? unlockedText : lockedText;
+  }
+
   function updatePackUI() {
     const count = state.selectedIds.length;
     const total = count * PROMO_UNIT_PRICE;
     const unlocked = count >= PROMO_MIN_BEATS;
-    const missing = Math.max(0, PROMO_MIN_BEATS - count);
+    const needsOne = count === 1;
     const pct = Math.min(100, (count / PROMO_MIN_BEATS) * 100);
+    const beatCountWord = count === 1 ? '1 beat escolhido' : `${count} beats escolhidos`;
 
     dom.onlySelectedCount.textContent = String(count);
 
-    // Hero status card
+    // Resumo abaixo da lista (seção persuasiva)
     dom.heroPackStatus.classList.toggle('unlocked', unlocked);
     dom.heroTotalDisplay.textContent = formatBRL(total);
-    dom.heroCountDisplay.textContent = String(count);
+    dom.heroCountPhrase.textContent = beatCountWord;
     dom.heroProgressFill.style.width = pct + '%';
 
     if (unlocked) {
-      dom.heroLockBadge.textContent = 'PIX liberado!';
+      dom.heroLockBadge.textContent = 'PIX liberado ✓';
       dom.heroLockBadge.className = 'status-badge ready';
-      dom.heroHintText.textContent = `Pack com ${count} beats pronto! Total de ${formatBRL(total)} no PIX.`;
-    } else {
-      dom.heroLockBadge.textContent = missing === 1 ? 'Falta 1 beat' : 'Faltam 2 beats';
+      dom.heroHintText.textContent = `Tudo pronto! Seus ${count} beats saem por ${formatBRL(total)} no PIX com envio pelo WhatsApp.`;
+    } else if (needsOne) {
+      dom.heroLockBadge.textContent = 'Falta +1 beat';
       dom.heroLockBadge.className = 'status-badge locked';
-      dom.heroHintText.textContent = missing === 1
-        ? 'Você já escolheu 1 beat. Marque só mais 1 para fechar o PIX de R$ 10,00.'
-        : 'Marque pelo menos 2 beats na lista abaixo para liberar o PIX de R$ 10,00.';
+      dom.heroHintText.textContent = 'Você já marcou 1 beat! Escolha só mais 1 na lista acima para prosseguir com o PIX de R$ 10,00.';
+    } else {
+      dom.heroLockBadge.textContent = 'Escolha 2 beats';
+      dom.heroLockBadge.className = 'status-badge locked';
+      dom.heroHintText.textContent = 'Marque os beats na lista acima para montar seu pack de R$ 5,00 cada.';
     }
 
-    // Sidebar
-    dom.sidebarCountPill.textContent = unlocked ? `${count} beats ✓` : `${count} / ${PROMO_MIN_BEATS} mín.`;
+    const fullCtaUnlocked = `Fechar Pack (${count}) • PIX ${formatBRL(total)}`;
+    const fullCtaLocked = needsOne
+      ? 'Marque +1 beat para fechar PIX (R$ 10)'
+      : 'Marque 2 beats para fechar PIX (R$ 10)';
+
+    setCheckoutButtonState(dom.bottomCheckoutBtn, unlocked, needsOne, fullCtaUnlocked, fullCtaLocked);
+
+    // Sidebar Desktop
+    dom.sidebarCountPill.textContent = unlocked ? `${count} beats ✓` : `${count} / ${PROMO_MIN_BEATS}`;
     dom.sidebarCountPill.classList.toggle('unlocked', unlocked);
     dom.sidebarProgressFill.style.width = pct + '%';
     dom.sidebarQty.textContent = String(count);
@@ -330,49 +349,49 @@
     dom.clearPackBtn.hidden = count === 0;
 
     if (unlocked) {
-      dom.sidebarRuleCaption.innerHTML = `Mínimo atingido! Pack liberado por <strong>${formatBRL(total)}</strong>.`;
-      dom.sidebarCheckoutBtn.disabled = false;
-      dom.sidebarCheckoutBtn.textContent = `Fechar Pack (${count}) • PIX ${formatBRL(total)}`;
+      dom.sidebarRuleCaption.innerHTML = `Liberado! Pack pronto por <strong>${formatBRL(total)}</strong> no PIX.`;
+    } else if (needsOne) {
+      dom.sidebarRuleCaption.innerHTML = 'Você marcou <strong>1 beat</strong>. Escolha só <strong>+1 beat</strong> para liberar o PIX de R$ 10,00.';
     } else {
-      dom.sidebarRuleCaption.innerHTML = count === 1
-        ? 'Falta <strong>1 beat</strong> para liberar o PIX de <strong>R$ 10,00</strong>'
-        : 'Escolha <strong>2 beats</strong> para liberar o PIX de <strong>R$ 10,00</strong>';
-      dom.sidebarCheckoutBtn.disabled = true;
-      dom.sidebarCheckoutBtn.textContent = count === 1
-        ? 'Escolha +1 beat (Mín. PIX R$ 10,00)'
-        : 'Selecione no mínimo 2 beats (R$ 10,00)';
+      dom.sidebarRuleCaption.innerHTML = 'Marque <strong>2 beats</strong> (R$ 5,00 cada) para liberar o PIX de R$ 10,00.';
     }
+
+    setCheckoutButtonState(dom.sidebarCheckoutBtn, unlocked, needsOne, fullCtaUnlocked, fullCtaLocked);
 
     renderSelectedItemList(dom.sidebarSelectedList);
     renderSelectedItemList(dom.drawerSelectedList);
 
     // Drawer mobile
     dom.drawerQtyLabel.textContent = unlocked
-      ? `${count} beats selecionados`
-      : `${count} beat(s) — mínimo ${PROMO_MIN_BEATS}`;
+      ? `${count} beats escolhidos`
+      : (needsOne ? '1 beat marcado — escolha +1 beat' : 'Nenhum beat marcado (mín. 2)');
     dom.drawerTotalLabel.textContent = formatBRL(total);
-    dom.drawerCheckoutBtn.disabled = !unlocked;
-    dom.drawerCheckoutBtn.textContent = unlocked
-      ? `Pagar ${formatBRL(total)} no PIX`
-      : 'Selecione no mínimo 2 beats (R$ 10,00)';
+    setCheckoutButtonState(
+      dom.drawerCheckoutBtn,
+      unlocked,
+      needsOne,
+      `Pagar ${formatBRL(total)} no PIX`,
+      needsOne ? 'Escolha +1 beat para liberar' : 'Escolha 2 beats (R$ 10,00)'
+    );
 
-    // Mobile bar
+    // Barra Mobile Sticky
+    dom.mobilePackBar.classList.toggle('needs-one', needsOne);
+    dom.mobilePackBar.classList.toggle('is-ready', unlocked);
     dom.mobileCountBadge.textContent = unlocked ? `${count} ✓` : `${count}/2`;
     dom.mobileCountBadge.classList.toggle('unlocked', unlocked);
-    dom.mobileCheckoutBtn.disabled = !unlocked;
 
     if (unlocked) {
       dom.mobilePackHeadline.textContent = `${count} beats • ${formatBRL(total)}`;
-      dom.mobilePackSub.textContent = 'Toque em Fechar PIX ou veja a lista';
-      dom.mobileCheckoutBtn.textContent = `PIX ${formatBRL(total)}`;
-    } else if (count === 1) {
-      dom.mobilePackHeadline.textContent = '1 beat marcado (R$ 5,00)';
-      dom.mobilePackSub.textContent = 'Falta +1 beat para PIX de R$ 10,00';
-      dom.mobileCheckoutBtn.textContent = 'Mín. 2 beats';
+      dom.mobilePackSub.textContent = 'Liberado! Clique para fechar no PIX';
+      setCheckoutButtonState(dom.mobileCheckoutBtn, true, false, `PIX ${formatBRL(total)} →`, '');
+    } else if (needsOne) {
+      dom.mobilePackHeadline.textContent = '1 beat marcado • marque +1 beat';
+      dom.mobilePackSub.textContent = 'Escolha outro para prosseguir (PIX R$ 10)';
+      setCheckoutButtonState(dom.mobileCheckoutBtn, false, true, '', 'Falta +1');
     } else {
-      dom.mobilePackHeadline.textContent = 'Escolha mín. 2 beats';
-      dom.mobilePackSub.textContent = 'R$ 5,00 cada • PIX mín. R$ 10,00';
-      dom.mobileCheckoutBtn.textContent = 'Mín. 2 beats';
+      dom.mobilePackHeadline.textContent = 'Escolha seus beats na lista';
+      dom.mobilePackSub.textContent = 'R$ 5,00 cada • leve a partir de 2 (R$ 10)';
+      setCheckoutButtonState(dom.mobileCheckoutBtn, false, false, '', 'Marque 2');
     }
 
     syncPlayerSelectBtn();
@@ -404,7 +423,7 @@
       state.selectedIds.push(beatId);
       const count = state.selectedIds.length;
       if (count === 1) {
-        showToast(`${beat.displayTitle} marcado! Escolha +1 beat para fechar PIX de R$ 10,00.`);
+        showToast(`${beat.displayTitle} marcado! Agora escolha mais 1 beat pra liberar o PIX (R$ 10).`);
       } else {
         showToast(`${beat.displayTitle} adicionado! Pack com ${count} beats (${formatBRL(count * PROMO_UNIT_PRICE)}).`);
       }
@@ -559,7 +578,11 @@
   function openPixModal() {
     const selected = getSelectedBeats();
     if (selected.length < PROMO_MIN_BEATS) {
-      showToast('Selecione pelo menos 2 beats (mínimo PIX R$ 10,00).');
+      dom.packDrawerModal.hidden = true;
+      dom.trackList.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast(selected.length === 1
+        ? 'Você já marcou 1 beat! Escolha só mais 1 na lista pra fechar o PIX de R$ 10,00.'
+        : 'Escolha pelo menos 2 beats na lista (R$ 5,00 cada) para prosseguir.');
       return;
     }
 
@@ -730,6 +753,7 @@
     });
 
     dom.sidebarCheckoutBtn.addEventListener('click', openPixModal);
+    dom.bottomCheckoutBtn.addEventListener('click', openPixModal);
     dom.mobileCheckoutBtn.addEventListener('click', openPixModal);
     dom.drawerCheckoutBtn.addEventListener('click', openPixModal);
 
